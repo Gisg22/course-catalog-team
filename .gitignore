@@ -1,0 +1,51 @@
+# Environment & secrets (never commit .env!)
+.env
+.env.*
+!.env.example
+
+# Python / FastAPI (api/)
+api/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Next.js (web/)
+node_modules/
+web/.next/
+.next/
+web/out/
+out/
+web/build/
+build/
+coverage/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.tsbuildinfo
+web/next-env.d.ts
+
+# Uploaded media (local runs)
+videos/
+*.mp4
+!api/seed/sample.mp4
+*.webm
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.pem
+.vercel
