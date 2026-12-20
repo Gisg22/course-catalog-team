@@ -46,6 +46,7 @@ function loadRootEnv(): Record<string, string> {
 const publicEnv = loadRootEnv();
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   env: publicEnv,
 };
 

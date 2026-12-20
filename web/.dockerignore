@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+node_modules
+.next
+out
+build
+coverage
+.idea
+.vscode
+.DS_Store
+npm-debug.log*
+*.tsbuildinfo
+Dockerfile
+.dockerignore

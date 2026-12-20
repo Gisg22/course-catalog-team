@@ -1,8 +1,9 @@
 from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from graphql_api import graphql_app
@@ -71,6 +72,21 @@ def enrollment_details():
 @app.get("/")
 def read_root():
     return {"message": "Course Catalog API is running"}
+
+
+@app.get("/health", responses=problem.errors(503))
+def health_check(request: Request, db: SessionDep):
+    try:
+        db.execute(text("SELECT 1"))
+    except SQLAlchemyError:
+        return problem.problem(
+            request,
+            503,
+            "Service Unavailable",
+            detail="Database is unavailable",
+            type=problem.BASE + "db-unavailable",
+        )
+    return {"status": "ok"}
 
 
 @app.get("/me", response_model=UserOut)
